@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Node Hierarchy Visualizer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="wrapper">
+    <header>
+      <h1>Node Hierarchy Visualizer</h1>
+      <p class="subtitle">Enter edges in <code>X-&gt;Y</code> format, one per line or comma-separated</p>
+    </header>
+
+    <section class="input-section">
+      <textarea id="nodeInput" rows="6" placeholder="e.g.  A->B, A->C, B->D&#10;or one per line"></textarea>
+      <button id="submitBtn">Analyze</button>
+    </section>
+
+    <div id="errorBox" class="error-box hidden"></div>
+
+    <div id="results" class="hidden">
+      <div class="meta-card">
+        <div class="meta-item"><span class="label">User</span><span id="metaUser" class="val"></span></div>
+        <div class="meta-item"><span class="label">Email</span><span id="metaEmail" class="val"></span></div>
+        <div class="meta-item"><span class="label">Roll No</span><span id="metaRoll" class="val"></span></div>
+      </div>
+
+      <div class="summary-card">
+        <h2>Summary</h2>
+        <div class="summary-grid">
+          <div class="s-item"><span class="s-num" id="sumTrees">0</span><span class="s-lbl">Trees</span></div>
+          <div class="s-item"><span class="s-num" id="sumCycles">0</span><span class="s-lbl">Cycles</span></div>
+          <div class="s-item"><span class="s-num" id="sumLargest">-</span><span class="s-lbl">Largest Root</span></div>
+        </div>
+      </div>
+
+      <h2 class="section-title">Hierarchies</h2>
+      <div id="hierarchyList"></div>
+
+      <div class="extra-row">
+        <div class="extra-card" id="invalidCard">
+          <h3>Invalid Entries</h3>
+          <div id="invalidList" class="tag-list"></div>
+        </div>
+        <div class="extra-card" id="dupCard">
+          <h3>Duplicate Edges</h3>
+          <div id="dupList" class="tag-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
